@@ -13,6 +13,10 @@ All notable changes to `mobile-bottom-nav` will be documented in this file.
 
 ## Unreleased
 
+- Fixed: the test matrix no longer includes Laravel 11 or `prefer-lowest`. Composer 2.10's advisory
+  blocking refuses every EOL Laravel 11 release, so those jobs could never install; `prefer-lowest`
+  selected versions inside published advisories for the same reason. `composer require` now passes
+  `--dev`, keeping `orchestra/testbench` in `require-dev`.
 - Changed: the readme now recommends Filament `4.13.3+` or `5.8.3+` instead of `4.11.5+` / `5.6.5+`.
   Four further advisories were published after that note landed — an app-based MFA bypass when
   recovery codes are enabled (CVE-2026-77567), reuse of MFA codes after a newer one was accepted
