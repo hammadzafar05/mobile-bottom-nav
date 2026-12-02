@@ -54,3 +54,32 @@ jobs:
 
       - name: Execute tests
         run: vendor/bin/pest --ci
+
+  filament-4:
+    name: Filament 4 - L12 - PHP 8.3
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: '8.3'
+          extensions: dom, curl, libxml, mbstring, zip, pdo, sqlite, pdo_sqlite, bcmath, intl
+          coverage: none
+
+      # The main matrix resolves the newest allowed Filament (5.x) from
+      # ^4.0 || ^5.0. Pin 4.x here so both majors stay covered.
+      - name: Pin Filament 4
+        run: composer require "filament/filament:^4.0" --no-interaction --no-update
+
+      - name: Install dependencies
+        run: composer update --prefer-stable --prefer-dist --no-interaction
+
+      - name: List Installed Dependencies
+        run: composer show -D
+
+      - name: Execute tests
+        run: vendor/bin/pest --ci

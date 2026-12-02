@@ -32,6 +32,10 @@ All notable changes to `mobile-bottom-nav` will be documented in this file.
   schema.
 - Added: fluent getters for every plugin option, matching Filament's panel-plugin guide so
   per-panel configuration can be read through `MobileBottomNav::get()`.
+- Added: a dedicated Filament 4 CI lane. The existing matrix resolves 5.x from the
+  `^4.0 || ^5.0` constraint, so both majors are now verified explicitly. Tests and PHPStan pass on
+  Filament 4.17.4 and 5.12.4, and the Alpine `sidebar` store and the two CSS selectors the view
+  depends on exist in both.
 - Changed: the inline `<style>` block is wrapped in `@once`, avoiding duplicate CSS when the render
   hook fires more than once. The no-op `FilamentAsset::register([], ...)` call was removed; the bar
   ships no compiled assets.
