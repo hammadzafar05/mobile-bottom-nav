@@ -89,10 +89,43 @@ class MobileBottomNav implements Plugin
         return $this;
     }
 
+    /**
+     * @return array<MobileBottomNavItem>|null
+     */
+    public function getItems(): ?array
+    {
+        return $this->items;
+    }
+
+    public function getNavigationLimit(): int
+    {
+        return $this->navigationLimit;
+    }
+
+    public function isMoreButtonEnabled(): bool
+    {
+        return $this->moreButtonEnabled;
+    }
+
+    public function shouldHideSidebarToggle(): bool
+    {
+        return $this->hidesSidebarToggle;
+    }
+
+    public function getMoreButtonLabel(): string
+    {
+        return $this->moreButtonLabel;
+    }
+
+    public function getRenderHook(): string
+    {
+        return $this->renderHook;
+    }
+
     public function register(Panel $panel): void
     {
         $panel->renderHook(
-            $this->renderHook,
+            $this->getRenderHook(),
             fn (): string => $this->render(),
         );
     }
@@ -117,10 +150,10 @@ class MobileBottomNav implements Plugin
 
         return view('mobile-bottom-nav::bottom-navigation', [
             'items' => $items,
-            'moreButtonEnabled' => $this->moreButtonEnabled,
-            'moreButtonLabel' => __($this->moreButtonLabel),
+            'moreButtonEnabled' => $this->isMoreButtonEnabled(),
+            'moreButtonLabel' => __($this->getMoreButtonLabel()),
             // Only safe once we know the bar drew and the More button can open the sidebar.
-            'hidesSidebarToggle' => $this->hidesSidebarToggle && $this->moreButtonEnabled,
+            'hidesSidebarToggle' => $this->shouldHideSidebarToggle() && $this->isMoreButtonEnabled(),
         ])->render();
     }
 
@@ -129,9 +162,11 @@ class MobileBottomNav implements Plugin
      */
     protected function resolveItems(): array
     {
-        if (! $this->useNavigationExtraction && $this->items !== null) {
+        $items = $this->getItems();
+
+        if (! $this->useNavigationExtraction && $items !== null) {
             return array_values(array_filter(
-                $this->items,
+                $items,
                 fn (MobileBottomNavItem $item): bool => $item->isVisible(),
             ));
         }
@@ -183,9 +218,9 @@ class MobileBottomNav implements Plugin
             }
         }
 
-        $limit = $this->moreButtonEnabled
-            ? $this->navigationLimit - 1
-            : $this->navigationLimit;
+        $limit = $this->isMoreButtonEnabled()
+            ? $this->getNavigationLimit() - 1
+            : $this->getNavigationLimit();
 
         return array_slice($allItems, 0, max(1, $limit));
     }

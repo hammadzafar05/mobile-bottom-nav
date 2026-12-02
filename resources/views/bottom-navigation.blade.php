@@ -5,6 +5,8 @@
 @endphp
 
 @once
+{{-- Inline on purpose: registering a FilamentAsset CSS file would require every
+     consumer to run `php artisan filament:assets`, breaking the zero-config install. --}}
 <style data-navigate-track>
     .fi-bottom-nav {
         position: fixed;

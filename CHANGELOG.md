@@ -27,8 +27,11 @@ All notable changes to `mobile-bottom-nav` will be documented in this file.
 - Fixed: the readme's security-policy link points at `SECURITY.md`, not the non-existent
   `.github/SECURITY.md`.
 - Added: a scheduled `composer audit` workflow, separate from the `prefer-lowest` test matrix so
-  old dev versions do not create false alarms. `minimum-stability: dev` was removed from
-  `composer.json` so development installs cannot resolve dev-tagged dependencies.
+  old dev versions do not create false alarms. `composer.json` now follows the Laravel package
+  skeleton's `minimum-stability: stable` (with `prefer-stable: true`) and declares the Composer
+  schema.
+- Added: fluent getters for every plugin option, matching Filament's panel-plugin guide so
+  per-panel configuration can be read through `MobileBottomNav::get()`.
 - Changed: the inline `<style>` block is wrapped in `@once`, avoiding duplicate CSS when the render
   hook fires more than once. The no-op `FilamentAsset::register([], ...)` call was removed; the bar
   ships no compiled assets.
