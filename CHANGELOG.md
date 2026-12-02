@@ -2,6 +2,16 @@
 
 All notable changes to `mobile-bottom-nav` will be documented in this file.
 
+## v1.4.2 - 2026-12-02
+
+### What's Changed
+
+* chore(deps): bump shivammathur/setup-php from 2.37.2 to 2.40.0 by @dependabot[bot] in https://github.com/hammadzafar05/mobile-bottom-nav/pull/11
+* chore(deps): bump stefanzweifel/changelog-updater-action from 1.12.0 to 1.13.3 by @dependabot[bot] in https://github.com/hammadzafar05/mobile-bottom-nav/pull/14
+* chore(deps): bump stefanzweifel/git-auto-commit-action from 7.2.0 to 7.2.1 by @dependabot[bot] in https://github.com/hammadzafar05/mobile-bottom-nav/pull/12
+
+**Full Changelog**: https://github.com/hammadzafar05/mobile-bottom-nav/compare/v1.4.1...v1.4.2
+
 ## v1.4.1 - 2026-07-29
 
 ### What's Changed
