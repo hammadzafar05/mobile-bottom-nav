@@ -4,6 +4,7 @@
     use Filament\Support\Enums\IconSize;
 @endphp
 
+@once
 <style data-navigate-track>
     .fi-bottom-nav {
         position: fixed;
@@ -126,6 +127,7 @@
         @endif
     }
 </style>
+@endonce
 
 <nav
     x-data="{}"
@@ -141,12 +143,11 @@
             $isActive = $item->isActiveState();
             $icon = $isActive && $item->getActiveIcon() ? $item->getActiveIcon() : $item->getIcon();
             $badge = $item->getBadge();
-            $badgeColor = $item->getBadgeColor() ?? 'primary';
-            $badgeCssColor = is_string($badgeColor) ? "var(--{$badgeColor}-500)" : 'var(--primary-500)';
+            $badgeCssColor = $item->getBadgeColorCssVariable();
         @endphp
 
         <a
-            {{ generate_href_html($item->getUrl()) }}
+            {{ generate_href_html($item->getSafeUrl()) }}
             @class(['fi-bottom-nav-item', 'fi-active' => $isActive])
             @if ($isActive) aria-current="page" @endif
         >

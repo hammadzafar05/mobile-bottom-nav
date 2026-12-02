@@ -24,11 +24,13 @@ composer require hammadzafar05/mobile-bottom-nav
 
 That's it. No custom theme or additional CSS configuration is required.
 
-> **Filament 4.11.5+ or 5.6.5+ is recommended.** Earlier releases in both majors carry four
-> published advisories, the most serious an unauthenticated temporary file upload on auth pages.
-> This plugin works with any 4.x or 5.x, so the constraint stays `^4.0 || ^5.0` — which framework
-> patch level you run is your application's decision. `composer audit` will tell you where you
-> stand.
+> **Filament 4.13.3+ or 5.8.3+ is recommended.** Earlier releases in both majors are covered by
+> [published advisories](https://github.com/filamentphp/filament/security/advisories), including an
+> unauthenticated temporary file upload on auth pages (CVE-2026-48500) and a series of multi-factor
+> authentication weaknesses. Four further advisories landed after 4.11.5 / 5.6.5; 4.13.3 / 5.8.3 is
+> the first release in each major that covers all of them. This plugin works with any 4.x or 5.x,
+> so the constraint stays `^4.0 || ^5.0` — which framework patch level you run is your application's
+> decision. `composer audit` will tell you where you stand.
 
 ## Usage
 
@@ -160,7 +162,7 @@ Please see [CONTRIBUTING](.github/CONTRIBUTING.md) for details.
 
 ## Security Vulnerabilities
 
-Please review [our security policy](.github/SECURITY.md) on how to report security vulnerabilities.
+Please review [our security policy](SECURITY.md) on how to report security vulnerabilities.
 
 ## Credits
 

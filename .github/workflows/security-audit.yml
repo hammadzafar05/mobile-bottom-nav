@@ -1,0 +1,35 @@
+name: "Security Audit"
+
+on:
+  push:
+    branches: [5.x]
+  pull_request:
+    branches: [5.x]
+  schedule:
+    - cron: '0 6 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: composer audit
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: '8.4'
+          coverage: none
+
+      # Deliberately not part of the prefer-lowest test matrix: old versions are
+      # expected there, and auditing them would produce noise rather than signal.
+      - name: Install stable dependencies
+        run: composer update --prefer-stable --prefer-dist --no-interaction
+
+      - name: Audit dependencies
+        run: composer audit

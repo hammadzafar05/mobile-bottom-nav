@@ -45,6 +45,19 @@ it('evaluates closure for url', function () {
     expect($item->getUrl())->toBe('/dynamic-url');
 });
 
+it('keeps the raw url for existing callers but suppresses scripting schemes when rendering', function () {
+    $item = MobileBottomNavItem::make('Dashboard')->url('javascript:alert(1)');
+
+    expect($item->getUrl())->toBe('javascript:alert(1)')
+        ->and($item->getSafeUrl())->toBeNull();
+});
+
+it('allows ordinary urls through the render guard', function () {
+    $item = MobileBottomNavItem::make('Dashboard')->url('/dashboard?sort=asc#top');
+
+    expect($item->getSafeUrl())->toBe('/dashboard?sort=asc#top');
+});
+
 it('evaluates closure for isActive', function () {
     $item = MobileBottomNavItem::make('Dashboard')
         ->isActive(fn () => true);
@@ -111,6 +124,20 @@ it('evaluates closure for badgeColor()', function () {
 
     expect($item->getBadge())->toBe(3)
         ->and($item->getBadgeColor())->toBe('warning');
+});
+
+it('builds a css variable from valid badge colours', function () {
+    $item = MobileBottomNavItem::make('Inbox')->badge(5, 'danger');
+
+    expect($item->getBadgeColorCssVariable())->toBe('var(--danger-500)');
+});
+
+it('falls back to primary for unsafe or non-string badge colours', function () {
+    $unsafe = MobileBottomNavItem::make('Inbox')->badge(5, 'red-500);background:url(javascript:alert(1))');
+    $array = MobileBottomNavItem::make('Inbox')->badge(5, ['danger']);
+
+    expect($unsafe->getBadgeColorCssVariable())->toBe('var(--primary-500)')
+        ->and($array->getBadgeColorCssVariable())->toBe('var(--primary-500)');
 });
 
 it('sorts by default to 0', function () {
@@ -322,6 +349,15 @@ it('emits nothing for a guest', function () {
     fakeAuthedPanel([navGroupWithIcons()], isAuthed: false);
 
     expect(renderPlugin(MobileBottomNav::make()))->toBe('');
+});
+
+it('emits a single inline style block per render', function () {
+    fakeAuthedPanel([navGroupWithIcons()]);
+
+    $html = renderPlugin(MobileBottomNav::make());
+
+    expect(substr_count($html, '<style'))->toBe(1)
+        ->and($html)->toContain('fi-bottom-nav');
 });
 
 it('emits nothing when no items resolve', function () {

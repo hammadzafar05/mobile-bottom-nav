@@ -135,6 +135,26 @@ class MobileBottomNavItem
         return $this->url;
     }
 
+    /**
+     * The URL used by the Blade view. getUrl() deliberately keeps returning the
+     * raw value so existing integrations are unchanged; this guard only strips
+     * schemes that can turn a link into an XSS vector.
+     */
+    public function getSafeUrl(): ?string
+    {
+        $url = $this->getUrl();
+
+        if ($url === null) {
+            return null;
+        }
+
+        if (preg_match('/^\s*(?:javascript|vbscript|data):/i', $url)) {
+            return null;
+        }
+
+        return $url;
+    }
+
     public function isActiveState(): bool
     {
         if ($this->isActive instanceof Closure) {
@@ -163,6 +183,22 @@ class MobileBottomNavItem
         }
 
         return $this->badgeColor;
+    }
+
+    /**
+     * Badge colour as a CSS variable. Only simple colour names are accepted:
+     * anything else falls back to primary, matching the previous behaviour for
+     * array and null colours.
+     */
+    public function getBadgeColorCssVariable(): string
+    {
+        $color = $this->getBadgeColor();
+
+        if (is_string($color) && preg_match('/^[a-z0-9-]+$/i', $color)) {
+            return "var(--{$color}-500)";
+        }
+
+        return 'var(--primary-500)';
     }
 
     public function getSort(): int

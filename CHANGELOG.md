@@ -13,11 +13,32 @@ All notable changes to `mobile-bottom-nav` will be documented in this file.
 
 ## Unreleased
 
-- Added: a note in the readme recommending Filament 4.11.5+ or 5.6.5+. Earlier releases in both
-  majors carry four published advisories, the most serious an unauthenticated temporary file upload
-  on auth pages. The version constraint is deliberately left at `^4.0 || ^5.0`: this plugin is
-  compatible with all of them, and which patch level of the framework you run is your application's
-  call, not a bottom navigation bar's.
+- Changed: the readme now recommends Filament `4.13.3+` or `5.8.3+` instead of `4.11.5+` / `5.6.5+`.
+  Four further advisories were published after that note landed — an app-based MFA bypass when
+  recovery codes are enabled (CVE-2026-77567), reuse of MFA codes after a newer one was accepted
+  (CVE-2026-84306), password validity disclosure for accounts denied panel access
+  (CVE-2026-84307), and MFA management actions without password reauthentication
+  (CVE-2026-104181). Those first patch in 4.12.0 / 5.7.0, 4.12.6 / 5.7.6, 4.12.5 / 5.7.5 and
+  4.13.3 / 5.8.3 respectively, so 4.13.3 / 5.8.3 is the first release in each major that covers all
+  of them. The `^4.0 || ^5.0` constraint is deliberately unchanged: this plugin touches none of the
+  affected code, and which framework patch level you run is your application's decision.
+- Changed: bumped `stefanzweifel/git-auto-commit-action` to 7.2.1 in the two workflows that commit
+  generated changes, keeping it pinned to a full commit SHA.
+- Fixed: the readme's security-policy link points at `SECURITY.md`, not the non-existent
+  `.github/SECURITY.md`.
+- Added: a scheduled `composer audit` workflow, separate from the `prefer-lowest` test matrix so
+  old dev versions do not create false alarms. `minimum-stability: dev` was removed from
+  `composer.json` so development installs cannot resolve dev-tagged dependencies.
+- Changed: the inline `<style>` block is wrapped in `@once`, avoiding duplicate CSS when the render
+  hook fires more than once. The no-op `FilamentAsset::register([], ...)` call was removed; the bar
+  ships no compiled assets.
+- Hardened: badge colours are validated before interpolation into a CSS custom property, and
+  `javascript:`, `vbscript:` and `data:` URLs are dropped at render time. `getUrl()` and
+  `getBadgeColor()` still return the raw values, so existing integrations are unchanged.
+- Changed: Dependabot no longer requests a missing `dependencies` label, caps open PRs at five, and
+  ignores major `orchestra/testbench` updates to match the deliberate PHP 8.2 / Laravel 11-12 dev
+  matrix.
+- Changed: `SECURITY.md` now documents supported versions and private vulnerability reporting.
 - Added: a pointer to
   [`filament-mobile-preset`](https://github.com/hammadzafar05/filament-mobile-preset), which
   bundles this plugin with mobile-first defaults for the rest of the panel.

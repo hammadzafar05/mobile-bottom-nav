@@ -8,8 +8,7 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
-    labels:
-      - "dependencies"
+    open-pull-requests-limit: 5
     cooldown:
       default-days: 7
 
@@ -17,7 +16,11 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
-    labels:
-      - "dependencies"
+    open-pull-requests-limit: 5
     cooldown:
       default-days: 7
+    # Testbench 11 requires PHP 8.3+ / Laravel 13. The dev matrix still covers
+    # Laravel 11 and 12 on PHP 8.2, so this is a deliberate major-version hold.
+    ignore:
+      - dependency-name: "orchestra/testbench"
+        update-types: ["version-update:semver-major"]
